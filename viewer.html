@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Viewer Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bigo-sidekick-wrapper" id="sidekick">
+  <div class="bigo-sidekick-header">
+    <img src="https://placekitten.com/80/80" alt="avatar">
+    <span>Viewer Chat</span>
+  </div>
+
+  <div class="bigo-sidekick-body" id="viewerMessages"></div>
+
+  <div class="bigo-sidekick-footer">
+    <input id="viewerInput" placeholder="Type a message...">
+    <button id="viewerSend">Send</button>
+  </div>
+</div>
+
+<div id="ws-status" style="position:fixed; bottom:10px; left:10px; color:#fff;"></div>
+
+<script>
+const WS_URL = "wss://server-wilz.onrender.com";
+const viewerId = "viewer-" + Math.random().toString(36).slice(2);
+
+let ws = new WebSocket(WS_URL);
+
+ws.onopen = () => {
+  document.getElementById("ws-status").textContent = "Connected";
+
+  ws.send(JSON.stringify({
+    type: "join-room",
+    viewerId: viewerId,
+    roomId: "private-" + viewerId
+  }));
+};
+
+ws.onmessage = (evt) => {
+  const msg = JSON.parse(evt.data);
+
+  if (msg.roomId === "private-" + viewerId) {
+    const div = document.createElement("div");
+    div.textContent = `${msg.user || "Streamer"}: ${msg.text}`;
+    document.getElementById("viewerMessages").appendChild(div);
+  }
+};
+
+ws.onerror = () => {
+  document.getElementById("ws-status").textContent = "Error";
+};
+
+ws.onclose = () => {
+  document.getElementById("ws-status").textContent = "Disconnected";
+};
+
+document.getElementById("viewerSend").addEventListener("click", () => {
+  const input = document.getElementById("viewerInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  ws.send(JSON.stringify({
+    type: "message",
+    viewerId: viewerId,
+    roomId: "private-" + viewerId,
+    text
+  }));
+
+  input.value = "";
+});
+</script>
+
+</body>
+</html>

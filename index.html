@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Bigo Sidekick Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stream-container">
+  <video id="stream" autoplay muted playsinline></video>
+</div>
+
+<div class="bigo-sidekick-wrapper" id="sidekick">
+  <div class="bigo-sidekick-header">
+    <img src="https://placekitten.com/80/80" alt="avatar">
+    <span>Private Chat</span>
+  </div>
+
+  <div class="bigo-sidekick-body" id="mMessages"></div>
+
+  <div class="bigo-sidekick-footer">
+    <input id="ws-input" placeholder="Type a message...">
+    <button id="ws-send">Send</button>
+  </div>
+</div>
+
+<div id="ws-status" style="position:fixed; bottom:10px; left:10px; color:#fff;"></div>
+
+<script src="client.js"></script>
+</body>
+</html>
+

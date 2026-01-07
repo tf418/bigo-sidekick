@@ -1,0 +1,83 @@
+body {
+  margin: 0;
+  background: #000;
+  font-family: "Inter", sans-serif;
+}
+
+.stream-container {
+  width: 100%;
+  height: 100vh;
+  background: #000;
+  position: relative;
+}
+
+.stream-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bigo-sidekick-wrapper {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 320px;
+  max-height: 420px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.bigo-sidekick-header {
+  background: linear-gradient(135deg, #6a5cff, #9f7bff);
+  padding: 14px 18px;
+  color: #fff;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bigo-sidekick-header img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.6);
+}
+
+.bigo-sidekick-body {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+  background: #fafafa;
+}
+
+.bigo-sidekick-footer {
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid #eee;
+}
+
+.bigo-sidekick-footer input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.bigo-sidekick-footer button {
+  padding: 10px 14px;
+  background: #6a5cff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
